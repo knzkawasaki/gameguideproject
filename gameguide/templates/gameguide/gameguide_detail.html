@@ -1,0 +1,54 @@
+
+{% extends 'base.html' %}
+{% block title %}gameguide_detail{% endblock %}
+
+{% block contents %}
+<br>
+<div class="container">
+  <div class="row">
+    <div class="col offset-3">
+      <h2>{{ object.title }}</h2>
+      <p>{{ object.comment }}</p>
+      <br>
+      <p>{{ object.posted_at }}に投稿</p>
+      <p><img src="{{ object.image1.url }}"></img></p>
+      {% if object.image2 %}
+        <p>{{ object.image2.url }}</p>
+      {% endif %}
+
+      <!-- コメント投稿フォーム -->
+      <h3>コメントを投稿</h3>
+      <!-- {% url  -->
+        {% csrf_token %}
+      <form method="POST">
+        {{ comment_form.as_p }}
+
+        <!-- <button type="submit" class="btn btn-primary">投稿</button> -->
+      </form>
+
+      <!-- コメント一覧 -->
+      <h3>コメント一覧</h3>
+      {% for comment in object.comments.all %}
+        <p><strong>{{ comment.name }}</strong>: {{ comment.text }}</p>
+        <small>{{ comment.created_at }}</small>
+        <hr>
+      {% empty %}
+        <p>コメントはまだありません。</p>
+      {% endfor %}
+
+      {% if request.user == object.user %}
+        <form method="POST">
+        <a href="{% url 'gameguide:gameguide_delete' object.pk %}" class="btn btn%}>
+                class = "btn btn-primary my-2">削除する
+        </a>
+        </form>
+      {% endif %}
+            
+      </dv>
+    </dv>
+  </dv>
+{% endblock %}
+
+
+      
+

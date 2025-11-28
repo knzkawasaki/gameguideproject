@@ -1,0 +1,14 @@
+<!--ベーステンプレートを適用する-->
+{% extends 'base.html' %}
+<!--ヘッダー情報のページタイトルを設定する-->
+{% block title %}Game Guide{% endblock %}
+
+  {% block contents %}
+
+  <!--タイトルテンプレートの読み込み  -->
+  {% include "gameguide_title.html" %}
+
+  <!--投稿一覧テンプレートの読み込み-->
+  {% include "gameguide_list.html" %}
+
+  {% endblock %}
